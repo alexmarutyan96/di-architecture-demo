@@ -28,16 +28,19 @@ This demo is based on patterns used in the **Gradeo monorepo**, a large-scale ed
 ## ✨ Features
 
 ### 🎯 Counter Feature
+
 - Interactive counter with increment, decrement, and reset operations
 - Demonstrates state management with DI
 - Full test coverage with React Testing Library
 
 ### 👤 User Profile Feature
+
 - Async data loading simulation
 - Loading states and error handling
 - Type-safe user data management
 
 ### 🔧 Advanced Patterns
+
 - **Dependency Injection**: Easy to test and modify
 - **Layer Separation**: Model → Entity → App
 - **Props Propagation Testing**: Verify data flow through components
@@ -79,11 +82,13 @@ src/
 ### 📚 Layer Breakdown
 
 1. **Model Layer** (`model/index.feature.ts`)
+
    - Contains business logic and state management
    - Pure functions and custom hooks
    - Independent of UI concerns
 
 2. **Entity Layer** (`ui/index.tsx`)
+
    - Defines component structure with DI
    - Connects Model and UI layers
    - Declares dependencies as function parameters
@@ -151,12 +156,10 @@ The project includes **32 comprehensive tests** covering:
 
 ```typescript
 // Testing with injected dependencies
-import { injectPropsToHook } from './util/test/injectPropsToHook';
+import { injectPropsToHook } from "./util/test/injectPropsToHook";
 
-const TestComponent = injectPropsToHook<useCounterInterface>(
-  (useCounter) => diSubstitute(CounterEntityDI, [
-    condsReplace(useCounterFeature, useCounter)
-  ])
+const TestComponent = injectPropsToHook<useCounterInterface>((useCounter) =>
+  diSubstitute(CounterEntityDI, [condsReplace(useCounterFeature, useCounter)])
 );
 
 render(<TestComponent inject={{ count: 42, increment: jest.fn() }} />);
@@ -169,14 +172,15 @@ render(<TestComponent inject={{ count: 42, increment: jest.fn() }} />);
 ### Dependency Injection with `di()`
 
 ```typescript
-export const CounterEntityDI = di(({
-  useCounter,        // ← Injected dependency
-  CounterLayout      // ← Injected component
-}) => 
-  function CounterEntity() {
-    const props = useCounter();
-    return <CounterLayout {...props} />;
-  }
+export const CounterEntityDI = di(
+  ({
+    useCounter, // ← Injected dependency
+    CounterLayout, // ← Injected component
+  }) =>
+    function CounterEntity() {
+      const props = useCounter();
+      return <CounterLayout {...props} />;
+    }
 );
 ```
 
@@ -186,13 +190,13 @@ export const CounterEntityDI = di(({
 // Development: Use real implementations
 export const CounterEntityApp = CounterEntityDI({
   useCounter: useCounterFeature,
-  CounterLayout: CounterLayout
+  CounterLayout: CounterLayout,
 });
 
 // Testing: Use mocks
 export const CounterEntityTest = CounterEntityDI({
   useCounter: mockUseCounter,
-  CounterLayout: MockLayout
+  CounterLayout: MockLayout,
 });
 ```
 
@@ -205,7 +209,7 @@ const { propsList, Component: MockLayout } = genTestPropsComponent<Props>(
 
 const TestEntity = CounterEntityDI({
   useCounter: () => ({ count: 99 }),
-  CounterLayout: MockLayout
+  CounterLayout: MockLayout,
 });
 
 render(<TestEntity />);
@@ -224,8 +228,9 @@ Time:        3.158 s
 ```
 
 **Coverage Breakdown:**
+
 - Counter Feature: 13 tests
-- UserProfile Feature: 13 tests  
+- UserProfile Feature: 13 tests
 - DI Utilities: 6 tests
 
 ---
@@ -233,6 +238,7 @@ Time:        3.158 s
 ## 🎨 UI Preview
 
 The application features a modern, responsive design with:
+
 - **Gradient Background**: Purple gradient for visual appeal
 - **Card-Based Layout**: Clean, organized component display
 - **Interactive Elements**: Buttons with hover states
@@ -250,11 +256,12 @@ The application features a modern, responsive design with:
 ✅ **Scalability**: Clear boundaries between layers  
 ✅ **Type Safety**: Full TypeScript inference  
 ✅ **Maintainability**: Easy to understand and modify  
-✅ **Reusability**: Components can be composed differently  
+✅ **Reusability**: Components can be composed differently
 
 ### Real-World Applications
 
 This pattern is used in production for:
+
 - **Complex Marking Systems**: Multi-step workflows with state management
 - **Question Authoring**: Rich text editors with DI-based components
 - **Admin Dashboards**: Data visualization with testable business logic
@@ -265,11 +272,13 @@ This pattern is used in production for:
 ## 📚 Learn More
 
 ### Related Patterns
+
 - **Feature-Sliced Design**: [Documentation](https://feature-sliced.design/)
 - **Clean Architecture**: [Uncle Bob's Blog](https://blog.cleancoder.com/)
 - **Dependency Injection**: [Martin Fowler](https://martinfowler.com/articles/injection.html)
 
 ### Tech Stack
+
 - [React 18](https://react.dev/) - UI library
 - [TypeScript 5](https://www.typescriptlang.org/) - Type safety
 - [Vite 5](https://vitejs.dev/) - Build tool
@@ -298,6 +307,7 @@ MIT © [Alex Marutyan](https://github.com/alexmarutyan96)
 ## 👨‍💻 Author
 
 **Alex Marutyan**
+
 - GitHub: [@alexmarutyan96](https://github.com/alexmarutyan96)
 - Portfolio: Built with patterns from production-grade applications
 
